@@ -1,27 +1,92 @@
+# NEXUS WMS 📦⚡
 
+**NEXUS WMS** is an interactive, real-time Next-Gen Warehouse Management System built for high-throughput fulfillment centers. Featuring a dynamic 2D warehouse floor visualizer, pathfinding picker route optimization engine, chaos simulation sandbox, and real-time order processing Kanban.
 
+![TypeScript](https://img.shields.io/badge/TypeScript-5.7-blue?logo=typescript)
+![React](https://img.shields.io/badge/React-19.0-61DAFB?logo=react)
+![Vite](https://img.shields.io/badge/Vite-6.1-646CFF?logo=vite)
+![TailwindCSS](https://img.shields.io/badge/TailwindCSS-v4-06B6D4?logo=tailwindcss)
+![Zustand](https://img.shields.io/badge/Zustand-5.0-764ABC)
 
-<img width="1909" height="978" alt="image" src="https://github.com/user-attachments/assets/d7cc7436-50d2-43ba-966e-a4d0163cbc11" />
+---
 
-<img width="1907" height="973" alt="image" src="https://github.com/user-attachments/assets/f15cf62c-d1fc-4757-aafb-655d8a0d106f" />
+## 🌟 Key Features
 
-<img width="1909" height="976" alt="image" src="https://github.com/user-attachments/assets/2c5810db-f616-455d-8da3-7c73e2a368da" />
+### 1. 📊 Command Center & Real-Time Analytics
+* **Live KPI Dashboard**: Monitor throughput rates, order backlog, picker efficiency, and active warehouse capacity.
+* **Audit Stream**: Log of system actions, inventory movements, and decision engine events.
 
-<img width="1909" height="974" alt="image" src="https://github.com/user-attachments/assets/05729427-1bf5-41fb-a284-628351779bb9" />
+### 2. 🗺️ Interactive 2D Warehouse Floor Map
+* **Visual Bin Layout**: Grid representation of aisles, racks, storage bins, receiving bays, and shipping docks.
+* **Bin Modal Inspector**: Deep-dive into specific bin items, capacity utilization, stock levels, and item status.
+* **Pathfinding Engine**: Built-in algorithm to calculate optimal picking paths for warehouse staff, minimizing transit times.
 
-<img width="1910" height="970" alt="image" src="https://github.com/user-attachments/assets/38ca7150-700a-4d9a-9f2d-a93ed47b62bb" />
+### 3. 📋 Order Kanban & Fulfillment Workflow
+* **Multi-Stage Tracking**: Drag and track orders across `Pending`, `Batching`, `Picking`, `Packing`, `Dispatched`, and `Delivered`.
+* **Consignment Tracker & Digital Waybill**: Generate dynamic waybills with step-by-step shipment logs.
 
-<img width="1913" height="974" alt="image" src="https://github.com/user-attachments/assets/1df0d8bf-4c24-42b0-906f-da6d87e6a22e" />
+### 4. ⚡ Chaos Sandbox (Simulation Suite)
+* **Stress Test Scenarios**: Inject VIP order surges, simulate picker breakdowns, supply chain delays, or sudden stock depletion to test system resilience.
+* **Decision Engine Integration**: Dynamic re-prioritization and smart task reallocation during bottleneck scenarios.
 
+### 5. 📥 Inbound Procurement & Quality Control
+* **Purchase Order Management**: Track incoming shipments, dock arrivals, and QC checks before bin putaway.
 
+### 6. 📅 Operational Calendar
+* **Shift & Logistics Scheduling**: Schedule inbound freight, outbound dispatch deadlines, and warehouse maintenance windows.
 
+### 7. 📦 SKU Inventory Management
+* **Inventory Master Table**: Filter by SKU category, zone, or stock status. Includes low-stock alerts and safety thresholds.
 
+---
 
+## 🛠️ Tech Stack
 
+* **Frontend**: [React 19](https://react.dev/), [TypeScript](https://www.typescriptlang.org/)
+* **Build Tool**: [Vite 6](https://vitejs.dev/)
+* **State Management**: [Zustand 5](https://github.com/pmndrs/zustand)
+* **Styling**: [Tailwind CSS v4](https://tailwindcss.com/)
+* **Icons**: [Lucide React](https://lucide.dev/)
+* **Effects**: [canvas-confetti](https://www.npmjs.com/package/canvas-confetti)
 
-Nexus WMS is an enterprise-grade, autonomous Warehouse Management System engineered to optimize supply chain operations through real-time algorithmic decision-making, spatial pathfinding, and multi-branch global logistics.
+---
 
-Nexus WMS is an autonomous warehouse management engine built for Prompt Wars that combines real-time $A^*$ spatial routing, automated VIP inventory preemption, and two-tier quarantine workflows. Synchronized in native IST, it pairs cross-border multi-branch tracking with a transparent Explainable AI audit stream to deliver end-to-end logistics automation.
+## 🚀 Getting Started
 
+### Prerequisites
 
-🚀 Nexus WMS — Multi-Branch Global Logistics & Autonomous Fulfillment EngineAn enterprise-grade, explainable AI-powered Warehouse Management System (WMS) engineered for real-time spatial pathfinding, autonomous stock preemption, multi-tier quarantine workflows, and cross-border multi-branch tracking in Indian Standard Time (IST / UTC+5:30).🌟 Core Architectural Innovations & Engineering Highlights🧠 Autonomous Stock Preemption Engine:Uses multi-variable scoring ($\text{Customer Tier} + \text{SLA Cutoff} + \text{Consignment Value}$) to handle flash order surges.Autonomously reallocates reserved inventory from standard orders to VIP consignments during stock deficits, shifts standard orders to Backordered, and triggers automated supplier Purchase Orders (POs) without human latency.📍 Live Spatial Graph Pathfinding & Dynamic Mid-Wave Rerouting:Implements $A^*$ / Dijkstra graph traversal across 2D warehouse coordinate grids (Aisles A–D, Shelves 1–5), reducing picker travel distance by up to 35%.Mid-Wave Resilience: If a target bin is quarantined or damaged mid-pick, the pathfinding engine dynamically recalculates the walking vector to the nearest identical SKU shelf in real time without resetting the active worker's wave session.🛡️ Granular Two-Tier Damage & Quarantine Architecture:Unit-Level Damage: Decrements defective units to a scrap ledger while preserving active shelf status.Lot-Level Contamination: Locks complete bin coordinates into visual quarantine, dynamically recalculates active picking routes, and triggers audit protocols.🌐 Cross-Border Multi-Branch Telemetry & End-to-End Tracking:Models international import hubs (Tokyo, Frankfurt, Shenzhen, Austin) clearing customs into Indian central distribution centers (Mumbai, Delhi NCR, Hyderabad, Bengaluru) and exporting to regional state hubs (Karnataka, Telangana, Gujarat, Maharashtra).Real-time 6-stage milestone tracking with active carrier waybills (AWB-XXXXX-IN), live ETAs, and a 3-point lifecycle timestamp architecture.⏰ Native Indian Standard Time (IST / UTC+5:30) Calendar Hub:Comprehensive operational calendar monitoring daily import consignments, domestic interstate freight schedules, and VIP SLA windows strictly formatted in UTC+5:30 (Mumbai/New Delhi).🔍 Explainable AI (XAI) Real-Time Audit Stream:Eliminates black-box automation by emitting a real-time, machine-readable event stream detailing every trigger ID, mathematical reasoning, programmatic action, and autonomous resolution state.⚡ 4-Step Inbound Procurement & 5-Stage Kanban State Machine:Seamless state progression: PO Generated $\rightarrow$ In Transit $\rightarrow$ Dock Intake Barcode Verification $\rightarrow$ Putaway & Shelf Scan Confirmation
+Ensure you have [Node.js](https://nodejs.org/) (v18+) installed on your machine.
+
+### Installation
+
+1. **Clone the repository**:
+   ```bash
+   git clone https://github.com/tulasitrk-art/nexus-wms.git
+   cd nexus-wms
+   ```
+
+2. **Install dependencies**:
+   ```bash
+   npm install
+   ```
+
+3. **Start the development server**:
+   ```bash
+   npm run dev
+   ```
+
+4. Open your browser and navigate to `http://localhost:5173`.
+
+---
+
+## 📜 Scripts
+
+* `npm run dev`: Launches local development server with HMR.
+* `npm run build`: Compiles TypeScript and builds production assets into `dist/`.
+* `npm run preview`: Previews production build locally.
+
+---
+
+## 📄 License
+
+This project is open-source under the [MIT License](LICENSE).
