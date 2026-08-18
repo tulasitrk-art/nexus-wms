@@ -56,7 +56,14 @@ export const CommandCenter: React.FC = () => {
           </div>
           <div className="mt-3">
             <div className="text-2xl font-black text-emerald-400">{stats.fulfillmentRate}%</div>
-            <div className="w-full bg-slate-800 rounded-full h-1.5 mt-2 overflow-hidden">
+            <div
+              role="progressbar"
+              aria-label="SLA Fulfillment Rate"
+              aria-valuenow={stats.fulfillmentRate}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              className="w-full bg-slate-800 rounded-full h-1.5 mt-2 overflow-hidden"
+            >
               <div
                 className="bg-emerald-400 h-full rounded-full transition-all duration-500"
                 style={{ width: `${stats.fulfillmentRate}%` }}
@@ -95,6 +102,19 @@ export const CommandCenter: React.FC = () => {
                 {stats.bottleneckIndex}
               </span>
               <span className="text-xs text-slate-500 font-mono">/ 100</span>
+            </div>
+            <div
+              role="progressbar"
+              aria-label="Bottleneck Index"
+              aria-valuenow={stats.bottleneckIndex}
+              aria-valuemin={0}
+              aria-valuemax={100}
+              className="w-full bg-slate-800 rounded-full h-1.5 mt-2 overflow-hidden"
+            >
+              <div
+                className={`h-full rounded-full transition-all duration-500 ${stats.bottleneckIndex > 50 ? 'bg-amber-400' : 'bg-cyan-400'}`}
+                style={{ width: `${stats.bottleneckIndex}%` }}
+              ></div>
             </div>
             <p className="text-[11px] font-bold text-amber-300 mt-1 truncate font-mono">
               Stage: {stats.bottleneckStage}

@@ -52,8 +52,11 @@ export const ChaosSandbox: React.FC = () => {
 
         {/* 1. VIP Flash Order (Stock Deficit) */}
         <button
+          type="button"
+          role="button"
+          aria-label="VIP Flash Order Surge"
           onClick={() => setIsVipModalOpen(true)}
-          className="group relative flex flex-col p-3 rounded-xl bg-gradient-to-br from-amber-500/10 to-orange-500/5 hover:from-amber-500/20 hover:to-orange-500/10 border border-amber-500/30 text-left transition-all hover:scale-[1.01] active:scale-[0.99] shadow-sm hover:shadow-amber-500/10"
+          className="group relative flex flex-col p-3 rounded-xl bg-gradient-to-br from-amber-500/10 to-orange-500/5 hover:from-amber-500/20 hover:to-orange-500/10 border border-amber-500/30 text-left transition-all hover:scale-[1.01] active:scale-[0.99] shadow-sm hover:shadow-amber-500/10 focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none"
         >
           <div className="flex items-center justify-between w-full mb-1">
             <span className="text-xs font-bold text-amber-300 flex items-center gap-1.5">
@@ -71,11 +74,14 @@ export const ChaosSandbox: React.FC = () => {
 
         {/* 2. Flag Damaged Bin */}
         <button
+          type="button"
+          role="button"
+          aria-label="Quarantine Bin (BIN-A1-03)"
           onClick={() => {
             flagDamagedBin('BIN-A1-03');
             setActiveTab('floor-map');
           }}
-          className="group relative flex flex-col p-3 rounded-xl bg-gradient-to-br from-purple-500/10 to-pink-500/5 hover:from-purple-500/20 hover:to-pink-500/10 border border-purple-500/30 text-left transition-all hover:scale-[1.01] active:scale-[0.99] shadow-sm hover:shadow-purple-500/10"
+          className="group relative flex flex-col p-3 rounded-xl bg-gradient-to-br from-purple-500/10 to-pink-500/5 hover:from-purple-500/20 hover:to-pink-500/10 border border-purple-500/30 text-left transition-all hover:scale-[1.01] active:scale-[0.99] shadow-sm hover:shadow-purple-500/10 focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none"
         >
           <div className="flex items-center justify-between w-full mb-1">
             <span className="text-xs font-bold text-purple-300 flex items-center gap-1.5">
@@ -93,8 +99,11 @@ export const ChaosSandbox: React.FC = () => {
 
         {/* 3. Bulk Order Surge */}
         <button
+          type="button"
+          role="button"
+          aria-label="Bulk Order Surge (25 Orders)"
           onClick={injectBulkSurge}
-          className="group relative flex flex-col p-3 rounded-xl bg-gradient-to-br from-cyan-500/10 to-blue-500/5 hover:from-cyan-500/20 hover:to-blue-500/10 border border-cyan-500/30 text-left transition-all hover:scale-[1.01] active:scale-[0.99] shadow-sm hover:shadow-cyan-500/10"
+          className="group relative flex flex-col p-3 rounded-xl bg-gradient-to-br from-cyan-500/10 to-blue-500/5 hover:from-cyan-500/20 hover:to-blue-500/10 border border-cyan-500/30 text-left transition-all hover:scale-[1.01] active:scale-[0.99] shadow-sm hover:shadow-cyan-500/10 focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none"
         >
           <div className="flex items-center justify-between w-full mb-1">
             <span className="text-xs font-bold text-cyan-300 flex items-center gap-1.5">
@@ -112,8 +121,11 @@ export const ChaosSandbox: React.FC = () => {
 
         {/* 4. Reset Baseline */}
         <button
+          type="button"
+          role="button"
+          aria-label="Reset Baseline State"
           onClick={resetToBaseline}
-          className="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-semibold transition-all hover:text-white"
+          className="flex items-center justify-center gap-2 p-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-semibold transition-all hover:text-white focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none"
         >
           <RotateCcw className="w-4 h-4 text-slate-400" />
           <span>Reset Baseline State</span>

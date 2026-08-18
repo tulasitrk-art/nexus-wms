@@ -149,9 +149,12 @@ export const WarehouseMap: React.FC = () => {
 
                   return (
                     <button
+                      type="button"
+                      role="button"
                       key={bin.id}
+                      aria-label={`Bin ${bin.id} Shelf ${bin.shelf} SKU ${sku ? sku.code : bin.skuId} Quantity ${bin.quantity}`}
                       onClick={() => setSelectedBinId(bin.id)}
-                      className={`group relative p-3 rounded-xl border text-left transition-all ${getBinStyle(
+                      className={`group relative p-3 rounded-xl border text-left transition-all focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none ${getBinStyle(
                         bin
                       )} ${isTarget ? 'ring-2 ring-cyan-400 ring-offset-2 ring-offset-slate-950' : ''}`}
                     >

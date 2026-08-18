@@ -52,10 +52,13 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCreateOrder, onOpenAbout }
         </div>
 
         {/* Navigation Tabs */}
-        <nav className="flex items-center p-1 bg-slate-950/80 rounded-xl border border-slate-800 text-xs font-semibold overflow-x-auto max-w-full">
+        <nav className="flex items-center p-1 bg-slate-950/80 rounded-xl border border-slate-800 text-xs font-semibold overflow-x-auto max-w-full" aria-label="Main Navigation">
           <button
+            type="button"
+            role="button"
+            aria-label="Command Center"
             onClick={() => setActiveTab('command-center')}
-            className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all shrink-0 ${
+            className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all shrink-0 focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none ${
               activeTab === 'command-center'
                 ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20 font-bold'
                 : 'text-slate-400 hover:text-white hover:bg-slate-900'
@@ -66,8 +69,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCreateOrder, onOpenAbout }
           </button>
 
           <button
+            type="button"
+            role="button"
+            aria-label="2D Floor Map"
             onClick={() => setActiveTab('floor-map')}
-            className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all shrink-0 ${
+            className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all shrink-0 focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none ${
               activeTab === 'floor-map'
                 ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20 font-bold'
                 : 'text-slate-400 hover:text-white hover:bg-slate-900'
@@ -78,8 +84,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCreateOrder, onOpenAbout }
           </button>
 
           <button
+            type="button"
+            role="button"
+            aria-label="Order Pipeline"
             onClick={() => setActiveTab('kanban')}
-            className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all shrink-0 ${
+            className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all shrink-0 focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none ${
               activeTab === 'kanban'
                 ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20 font-bold'
                 : 'text-slate-400 hover:text-white hover:bg-slate-900'
@@ -95,8 +104,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCreateOrder, onOpenAbout }
           </button>
 
           <button
+            type="button"
+            role="button"
+            aria-label="IST Calendar"
             onClick={() => setActiveTab('calendar')}
-            className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all shrink-0 ${
+            className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all shrink-0 focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none ${
               activeTab === 'calendar'
                 ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20 font-bold'
                 : 'text-slate-400 hover:text-white hover:bg-slate-900'
@@ -107,8 +119,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCreateOrder, onOpenAbout }
           </button>
 
           <button
+            type="button"
+            role="button"
+            aria-label="Inbound Dock"
             onClick={() => setActiveTab('procurement')}
-            className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all shrink-0 ${
+            className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all shrink-0 focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none ${
               activeTab === 'procurement'
                 ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20 font-bold'
                 : 'text-slate-400 hover:text-white hover:bg-slate-900'
@@ -124,8 +139,11 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCreateOrder, onOpenAbout }
           </button>
 
           <button
+            type="button"
+            role="button"
+            aria-label="SKU Velocity"
             onClick={() => setActiveTab('inventory')}
-            className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all shrink-0 ${
+            className={`flex items-center gap-2 px-3 py-2 rounded-lg transition-all shrink-0 focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none ${
               activeTab === 'inventory'
                 ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/20 font-bold'
                 : 'text-slate-400 hover:text-white hover:bg-slate-900'
@@ -146,24 +164,33 @@ export const Header: React.FC<HeaderProps> = ({ onOpenCreateOrder, onOpenAbout }
           )}
 
           <button
+            type="button"
+            role="button"
+            aria-label="VIP Surge"
             onClick={() => setIsVipModalOpen(true)}
-            className="flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 rounded-lg text-xs font-black shadow-md transition-all hover:scale-[1.02] active:scale-[0.98]"
+            className="flex items-center gap-1.5 px-3 py-2 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 rounded-lg text-xs font-black shadow-md transition-all hover:scale-[1.02] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none"
           >
             <Zap className="w-4 h-4 fill-slate-950" />
             <span>VIP Surge</span>
           </button>
 
           <button
+            type="button"
+            role="button"
+            aria-label="New Order"
             onClick={onOpenCreateOrder}
-            className="flex items-center gap-2 px-3 py-2 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white rounded-lg text-xs font-semibold shadow-md transition-all hover:scale-[1.02] active:scale-[0.98]"
+            className="flex items-center gap-2 px-3 py-2 bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-500 hover:to-cyan-500 text-white rounded-lg text-xs font-semibold shadow-md transition-all hover:scale-[1.02] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none"
           >
             <PlusCircle className="w-4 h-4" />
             <span>New Order</span>
           </button>
 
           <button
+            type="button"
+            role="button"
+            aria-label="About NexusWMS"
             onClick={onOpenAbout}
-            className="flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 rounded-lg text-xs font-bold shadow-md transition-all hover:scale-[1.02] active:scale-[0.98]"
+            className="flex items-center gap-1.5 px-3 py-2 bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/30 rounded-lg text-xs font-bold shadow-md transition-all hover:scale-[1.02] active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none"
           >
             <Info className="w-4 h-4 text-cyan-400" />
             <span>ABOUT</span>

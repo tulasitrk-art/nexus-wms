@@ -70,7 +70,7 @@ export const AuditStream: React.FC = () => {
   };
 
   return (
-    <div className="flex flex-col h-full bg-slate-900/60 backdrop-blur-md rounded-2xl border border-slate-800/80 overflow-hidden shadow-xl">
+    <div aria-live="polite" aria-label="Autonomous AI Decision & Audit Stream" className="flex flex-col h-full bg-slate-900/60 backdrop-blur-md rounded-2xl border border-slate-800/80 overflow-hidden shadow-xl">
       {/* Stream Header */}
       <div className="p-4 border-b border-slate-800/80 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-3 bg-slate-900/40">
         <div className="flex items-center gap-2.5">
@@ -92,9 +92,10 @@ export const AuditStream: React.FC = () => {
           <input
             type="text"
             placeholder="Search audit stream..."
+            aria-label="Search audit stream"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="px-3 py-1 bg-slate-950 border border-slate-800 rounded-lg text-xs font-mono text-white focus:outline-none focus:border-cyan-500"
+            className="px-3 py-1 bg-slate-950 border border-slate-800 rounded-lg text-xs font-mono text-white focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none focus:border-cyan-500"
           />
 
           <div className="flex items-center gap-1 overflow-x-auto max-w-full">
@@ -109,8 +110,11 @@ export const AuditStream: React.FC = () => {
             ].map((f) => (
               <button
                 key={f.id}
+                type="button"
+                role="button"
+                aria-label={`Filter by ${f.label}`}
                 onClick={() => setFilterType(f.id)}
-                className={`px-2 py-1 rounded-lg text-[11px] font-medium transition-all shrink-0 ${
+                className={`px-2 py-1 rounded-lg text-[11px] font-medium transition-all shrink-0 focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none ${
                   filterType === f.id
                     ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 font-bold'
                     : 'text-slate-400 hover:text-slate-200 bg-slate-800/50 hover:bg-slate-800 border border-transparent'
@@ -124,7 +128,7 @@ export const AuditStream: React.FC = () => {
       </div>
 
       {/* Log Feed */}
-      <div className="flex-1 overflow-y-auto p-4 flex flex-col gap-2.5 max-h-[520px]">
+      <div aria-live="polite" className="flex-1 overflow-y-auto p-4 flex flex-col gap-2.5 max-h-[520px]">
         {filteredLogs.length === 0 ? (
           <div className="flex flex-col items-center justify-center p-8 text-center text-slate-500">
             <Info className="w-8 h-8 mb-2 opacity-50" />

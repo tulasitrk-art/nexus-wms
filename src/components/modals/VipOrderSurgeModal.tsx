@@ -14,6 +14,7 @@ import {
   Clock, 
   Building2 
 } from 'lucide-react';
+import { sanitizeInput } from '../../utils/sanitize';
 
 interface VipOrderSurgeModalProps {
   onClose: () => void;
@@ -141,7 +142,8 @@ export const VipOrderSurgeModal: React.FC<VipOrderSurgeModalProps> = ({ onClose 
 
   const handleCustomSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!customerName.trim() || items.length === 0) return;
+    const sanitizedName = sanitizeInput(customerName);
+    if (!sanitizedName || items.length === 0) return;
 
     let totalValue = 0;
     const orderItems = items.map((i) => {
@@ -158,7 +160,7 @@ export const VipOrderSurgeModal: React.FC<VipOrderSurgeModalProps> = ({ onClose 
     const customOrder: Order = {
       id: `ord-custom-vip-${Date.now()}`,
       orderNumber: `#SURGE-${Math.floor(2000 + Math.random() * 8000)}`,
-      customerName,
+      customerName: sanitizedName,
       customerTier,
       status: 'pending',
       items: orderItems,
@@ -317,13 +319,15 @@ export const VipOrderSurgeModal: React.FC<VipOrderSurgeModalProps> = ({ onClose 
             
             {/* Customer Name */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-slate-300">Customer Name / Organization</label>
+              <label htmlFor="vipCustomerName" className="text-xs font-semibold text-slate-300">Customer Name / Organization</label>
               <input
+                id="vipCustomerName"
                 type="text"
                 required
+                aria-required="true"
                 value={customerName}
                 onChange={(e) => setCustomerName(e.target.value)}
-                className="px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs font-mono text-white focus:outline-none focus:border-amber-500"
+                className="px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs font-mono text-white focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none focus:border-amber-500"
               />
             </div>
 
@@ -334,9 +338,11 @@ export const VipOrderSurgeModal: React.FC<VipOrderSurgeModalProps> = ({ onClose 
                 {(['Standard', 'Express', 'Enterprise', 'VIP'] as CustomerTier[]).map((tier) => (
                   <button
                     type="button"
+                    role="button"
+                    aria-label={`Priority tier ${tier}`}
                     key={tier}
                     onClick={() => setCustomerTier(tier)}
-                    className={`py-2 rounded-xl text-xs font-bold font-mono transition-all ${
+                    className={`py-2 rounded-xl text-xs font-bold font-mono transition-all focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none ${
                       customerTier === tier
                         ? 'bg-amber-500 text-slate-950 font-black shadow-md'
                         : 'bg-slate-950 border border-slate-800 text-slate-400 hover:text-slate-200'
@@ -350,11 +356,13 @@ export const VipOrderSurgeModal: React.FC<VipOrderSurgeModalProps> = ({ onClose 
 
             {/* SLA Target Window */}
             <div className="flex flex-col gap-1.5">
-              <label className="text-xs font-semibold text-slate-300">SLA Target Window (Minutes)</label>
+              <label htmlFor="vipSlaMinutes" className="text-xs font-semibold text-slate-300">SLA Target Window (Minutes)</label>
               <select
+                id="vipSlaMinutes"
+                aria-required="true"
                 value={slaMinutes}
                 onChange={(e) => setSlaMinutes(Number(e.target.value))}
-                className="px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs font-mono text-white focus:outline-none focus:border-amber-500"
+                className="px-3.5 py-2.5 bg-slate-950 border border-slate-800 rounded-xl text-xs font-mono text-white focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none focus:border-amber-500"
               >
                 <option value={15}>15 Minutes (Extreme SLA)</option>
                 <option value={30}>30 Minutes (VIP SLA)</option>
@@ -369,8 +377,10 @@ export const VipOrderSurgeModal: React.FC<VipOrderSurgeModalProps> = ({ onClose 
                 <label className="text-xs font-semibold text-slate-300">Requested SKUs & Quantities</label>
                 <button
                   type="button"
+                  role="button"
+                  aria-label="Add SKU line item"
                   onClick={() => setItems([...items, { skuId: skus[0]?.id || 'sku-1', qty: 5 }])}
-                  className="text-xs text-amber-400 hover:text-amber-300 font-medium flex items-center gap-1"
+                  className="text-xs text-amber-400 hover:text-amber-300 font-medium flex items-center gap-1 focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none"
                 >
                   <Plus className="w-3.5 h-3.5" />
                   Add SKU
@@ -381,13 +391,14 @@ export const VipOrderSurgeModal: React.FC<VipOrderSurgeModalProps> = ({ onClose 
                 {items.map((item, idx) => (
                   <div key={idx} className="flex items-center gap-2">
                     <select
+                      aria-label={`SKU item ${idx + 1}`}
                       value={item.skuId}
                       onChange={(e) => {
                         const newItems = [...items];
                         newItems[idx].skuId = e.target.value;
                         setItems(newItems);
                       }}
-                      className="flex-1 px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs font-mono text-white focus:outline-none focus:border-amber-500"
+                      className="flex-1 px-3 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs font-mono text-white focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none focus:border-amber-500"
                     >
                       {skus.map((s) => (
                         <option key={s.id} value={s.id}>
@@ -396,24 +407,32 @@ export const VipOrderSurgeModal: React.FC<VipOrderSurgeModalProps> = ({ onClose 
                       ))}
                     </select>
 
+                    <label htmlFor={`vip-item-qty-${idx}`} className="sr-only">
+                      Quantity for item {idx + 1}
+                    </label>
                     <input
+                      id={`vip-item-qty-${idx}`}
                       type="number"
                       min="1"
-                      max="100"
+                      max="1000"
+                      required
+                      aria-required="true"
                       value={item.qty}
                       onChange={(e) => {
                         const newItems = [...items];
-                        newItems[idx].qty = Math.max(1, parseInt(e.target.value) || 1);
+                        newItems[idx].qty = Math.max(1, Math.min(1000, Math.floor(Number(e.target.value)) || 1));
                         setItems(newItems);
                       }}
-                      className="w-16 px-2.5 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs font-mono text-white text-center focus:outline-none focus:border-amber-500"
+                      className="w-16 px-2.5 py-2 bg-slate-950 border border-slate-800 rounded-xl text-xs font-mono text-white text-center focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none focus:border-amber-500"
                     />
 
                     {items.length > 1 && (
                       <button
                         type="button"
+                        role="button"
+                        aria-label={`Remove SKU item ${idx + 1}`}
                         onClick={() => setItems(items.filter((_, i) => i !== idx))}
-                        className="p-2 text-red-400 hover:bg-slate-800 rounded-lg transition-colors"
+                        className="p-2 text-red-400 hover:bg-slate-800 rounded-lg transition-colors focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>
@@ -425,7 +444,9 @@ export const VipOrderSurgeModal: React.FC<VipOrderSurgeModalProps> = ({ onClose 
 
             <button
               type="submit"
-              className="mt-2 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-xs shadow-lg transition-all"
+              role="button"
+              aria-label="Execute VIP Order and Preempt Standard Stock"
+              className="mt-2 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-slate-950 font-black text-xs shadow-lg transition-all focus-visible:ring-2 focus-visible:ring-cyan-400 focus:outline-none"
             >
               Execute VIP Order & Preempt Standard Stock
             </button>
